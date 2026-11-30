@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<title>Metro Typer – Learn Melbourne Train Stations</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div id="splash"><img src="cover.svg" alt="Metro Typer – Learn Melbourne Stations"><p>▶ CLICK ANYWHERE TO START</p></div>
+<div class="wrap">
+<div id="menu">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h1>🚆 Metro Typer</h1><button class="ghost" id="mute">🔊 Sound</button></div>
+ <p class="sub">Type each station name exactly, capital letters included, to drive the train down the line. Learn Melbourne’s stations and your typing speed at the same time.</p>
+ <div class="card opts">
+  <div><label class="t">Mode</label><div class="seg" id="modeSeg"><button class="on" data-v="learn">Learn (names shown)</button><button data-v="recall">Recall (from memory)</button></div></div>
+  <div><label class="t">Direction</label><div class="seg" id="dirSeg"><button class="on" data-v="out">City → Outer</button><button data-v="in">Outer → City</button></div></div>
+ </div>
+ <div class="grid" id="lines"></div>
+ <p class="sub" style="margin-top:16px;font-size:13px">Recall mode hides upcoming stations: you only see the first letter and length. Press Tab for a hint (counts against you). Esc returns here.</p>
+</div>
+<div id="game">
+ <div class="top"><button class="ghost" id="back">← Lines</button><span class="badge" id="badge"></span>
+  <div class="stats"><div><b id="sT">0:00</b><span>TIME</span></div><div><b id="sW">0</b><span>WPM</span></div><div><b id="sA">100%</b><span>ACCURACY</span></div><div><b id="sS">0</b><span>SCORE</span></div><div><b id="sK">x1</b><span>STREAK</span></div><div><b id="sP">0/0</b><span>STATIONS</span></div></div></div>
+ <div class="stage w-sunny" id="stage"><div id="tiles"></div><canvas id="cv"></canvas><div id="trainEl"></div><div class="wx"></div><div class="wxb" id="wxb"></div><div class="attr">© OpenStreetMap contributors © CARTO</div></div>
+ <div class="card" style="margin-top:14px">
+  <div class="hint" id="hint"></div>
+  <div class="prompt" id="prompt"></div>
+  <input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the next station…">
+  <div class="bar"><div id="bar"></div></div>
+ </div>
+ <div class="card" id="end"></div>
+</div>
+</div>
+<script src="config.js"></script>
+<script src="geo-data.js"></script>
+<script src="script.js"></script></body></html>
