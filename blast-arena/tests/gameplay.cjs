@@ -16,7 +16,28 @@ for(const n of [9,11,15])for(let level=0;level<7;level++)for(const format of ['C
  assert.equal(s.B.length,2)
  a.advance(s,[],6300)
  assert(!s.U[0].alive&&!s.U[1].alive)
- for(let i=7000;i<200000&&s.phase!=='end';i+=4000)a.advance(s,[],i)
+ if(format==='Deathmatch'){
+   a.advance(s,[],8500)
+   assert(s.U[0].alive&&s.U[1].alive,'Deathmatch players should respawn')
+   assert(s.U[0].safe>s.t&&s.U[1].safe>s.t,'Respawn shields should be active')
+ }
+ // Allow the longest round (240s) and every closing ring to finish.
+ for(let i=s.stamp+4000;i<=330000&&s.phase!=='end';i+=4000)a.advance(s,[],i)
+ assert.equal(s.phase,'end',format+' on '+n+'×'+n+', arena '+level)
+ if(format==='Deathmatch')assert.equal(s.t,180)
  matches++
 }
 console.log(matches,'simulation cases passed')
+
+// Local players spawn on the perimeter, including the fifth player.
+for(const n of [9,11,15]){
+ const cfg={n,level:3,format:'Classic',rounds:1}
+ for(let count=2;count<=a.limit(cfg);count++){
+   const people=a.roster(Array.from({length:count},(_,id)=>({id,skin:id})))
+   const s=a.create(cfg,people,0)
+   const centre=(n*n-1)/2
+   assert(!s.U.some(u=>u.q===centre))
+   assert.equal(s.I.get(centre),3,'Missing Neon Gardens shield for '+count+' players on '+n+'×'+n)
+ }
+}
+console.log('Neon Gardens local spawn checks passed')

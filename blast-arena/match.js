@@ -26,7 +26,7 @@ function create(cfg,people,now,prev){
 }
 function advance(s,inputs,now){
   if(s.phase==='end')return
-  const {n:N,format}=s.cfg,L=s.level,botCount=s.people.length-1
+  const {n:N,format}=s.cfg,L=s.level
   let {U,G,B=[],I=new Map(),F=new Map(),ring,t,deadline,duel,duelStart}=s
   const multiplayer=true;let mode='run',plants=0,until=0,lastKO=-10
   const colors=s.people.map(p=>p.skin)
@@ -425,13 +425,12 @@ let x=X(q),y=Y(q),a=Math.abs(x-(N>>1)),b=Math.abs(y-(N>>1)),wall=x%2&&y%2
 if(L===2&&Math.max(a,b)===2&&(a*b))wall=true
 if(L===2&&a+b<=3&&a*b===0)wall=false
 if(L===3&&a+b<=2)wall=false
-// The extra bot starts in the middle, which may otherwise be a stone pillar.
-if(botCount===4&&a+b<=2&&a*b===0)wall=false
 if(wall)return 1
 if(U.some(u=>dist(u.q,q)<=2)||L===1&&a===(N>>1)-2||L===3&&(edge(q)===0||a+b<=2))return 0
 return Math.random()<[.71,.77,.55,.78,.68,.75,.77][L]?2:0})
 prepareArena()
-if(L===3&&botCount!==4)I.set((N*N-1)/2,3)
+// All local spawns are on the perimeter, so the centre shield is always free.
+if(L===3)I.set((N*N-1)/2,3)
 
   }else arena=s.arena
   function finish(left){

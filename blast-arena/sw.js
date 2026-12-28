@@ -1,6 +1,6 @@
 const root=self.registration.scope
 const prefix='blast-arena:'+root+':'
-const version=prefix+'4.9-offline-1'
+const version=prefix+'4.9-offline-2'
 const paths=[
   "./",
   "index.html",
