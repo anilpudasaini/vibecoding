@@ -1,0 +1,62 @@
+#arenaLine{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0 5px;min-height:24px}
+#panel #arenaLine label{margin:0}
+#panel #rotateLabel{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink);letter-spacing:0;font-size:12px;cursor:pointer;padding:4px 0 4px 6px}
+#rotate{width:16px;height:16px;padding:0;margin:0;accent-color:var(--ink);cursor:pointer}
+#signal{pointer-events:none;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center}
+#signal.counting{background:#080c228f}
+#eventLabel{font-weight:bold;letter-spacing:1px;font-size:clamp(12px,3.4vw,16px);padding:6px 12px;background:#0b1128ed;color:#fff;border-radius:5px}
+#eventLabel:empty{display:none}
+#eventText{display:block;color:var(--ink);font:1000 italic clamp(54px,13vw,86px)/1 system-ui;letter-spacing:-2px;text-shadow:0 5px 0 #10162d,0 -3px #10162d,3px 0 #10162d,-3px 0 #10162d;animation:popIn .27s ease-out}
+.counting #eventText{font:1000 clamp(100px,24vw,150px)/.95 'Courier New',monospace;text-shadow:0 6px #465424,0 10px #121627,4px 0 #121627,-4px 0 #121627}
+#signal.launch,#signal.showdown{background:transparent;justify-content:flex-start;padding-top:19%}
+#signal.launch{animation:announce .48s both}
+#signal.showdown{animation:announce 1.14s both;gap:2px}
+#signal.showdown #eventText{background:#191328ed;padding:5px 20px 11px;color:#ffda62;font-size:clamp(30px,7vw,58px);box-shadow:0 4px #ff704e,0 -4px #ff704e;transform:skewY(-3deg)}
+#signal.showdown #eventLabel{transform:skewY(-3deg);padding-bottom:10px}
+@keyframes announce{0%{opacity:0;transform:scale(.72)}15%,72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes popIn{0%{scale:1.32;opacity:.1}75%{scale:.95}100%{scale:1;opacity:1}}
+body.play.duel article{border-color:#ff8460;animation:pulseArena 1.5s ease-in-out infinite alternate}
+body.play.duel #names .pilot:not(.out){border-color:var(--pilot);box-shadow:inset 0 -2px var(--pilot)}
+body.duel #stats time,body.duel #status{color:#ffb87a}
+@keyframes pulseArena{from{box-shadow:0 4px 0 #080b1c}to{box-shadow:0 0 18px #ff674770,0 4px 0 #080b1c}}
+#roundRecap{font-size:12px;color:var(--ink);font-weight:bold;margin:8px 0}
+#podium{margin:8px auto 0;display:flex;align-items:flex-end;justify-content:center;max-width:460px;gap:3px;position:relative;isolation:isolate;overflow:hidden;padding:24px 6px 0;
+ background:radial-gradient(ellipse at 50% 110%,#8a68ee50,transparent 72%);border-bottom:2px solid #7785a1}
+#podium::before{content:'';position:absolute;z-index:-1;left:0;right:0;bottom:0;height:40%;
+ background:repeating-linear-gradient(0deg,#9e9de642 0 1px,transparent 1px 13px),repeating-linear-gradient(90deg,#9e9de631 0 1px,transparent 1px 32px);transform:perspective(56px) rotateX(28deg)}
+.place{--height:32px;--medal:#deb08c;--shade:#91442a;--wait:0s;position:relative;flex:1;max-width:33%;min-width:0;display:flex;align-items:center;flex-direction:column;animation:rise .57s cubic-bezier(.19,.92,.26,1.15) var(--wait) both}
+.place2{--height:42px;--medal:#dce7ff;--shade:#626e92;--wait:.14s}
+.place1{--height:58px;--medal:#ffe67b;--shade:#c1741c;--wait:.26s}
+.place b{width:100%;background:linear-gradient(0deg,color-mix(in srgb,var(--shade) 38%,#10162c),var(--shade));box-shadow:inset 4px 0 #fff2,inset -4px 0 #0002;
+ height:var(--height);border-top:4px solid var(--medal);color:var(--medal);font-size:22px;line-height:1.15;text-shadow:2px 2px #18132e;display:grid;place-content:center}
+.place canvas{width:44px;max-width:90%;image-rendering:pixelated;filter:drop-shadow(0 3px 2px #050819aa)}
+.place1 canvas{animation:hop 1.3s 1s ease-in-out infinite}
+.place span{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:bold;font-size:13px;padding:4px 1px;color:var(--pilot)}
+.place1::before{content:'';width:22px;height:13px;background:#ffe572;position:absolute;bottom:calc(100% + 3px);animation:hop 1.3s 1s ease-in-out infinite;clip-path:polygon(0 8%,28% 46%,50% 0,72% 46%,100% 8%,92% 100%,8% 100%)}
+#podium.crowded .place span{font-size:11px}
+#podium i{width:4px;height:7px;position:absolute;top:-8px;opacity:0;animation:confetti 1.47s ease-in both;pointer-events:none}
+@keyframes confetti{0%{opacity:1}85%{opacity:.85}100%{opacity:0;transform:translate(8px,160px) rotate(490deg)}}
+@keyframes rise{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes hop{0%,45%,100%{transform:translateY(0)}24%{transform:translateY(-6px)}}
+#cover:has(#podium:not([hidden])) :is(th,td){padding-block:6px}
+#cover:has(#podium:not([hidden])) h2{margin-top:4px}
+#cover:has(#podium:not([hidden])) #info{margin:4px 0 7px}
+#cover:has(#podium:not([hidden])) :is(#views,table){margin-top:8px}
+@media(max-width:560px),(max-height:740px){
+ .place canvas{width:34px}
+ .place span{font-size:12px}
+ .place b{height:calc(var(--height) - 8px);font-size:16px}
+ #rule{font-size:11px}
+ #cover.series #go{min-width:90px}
+ #arenaLine{margin-top:5px}
+ #stats{gap:4px}
+ #cover:has(#podium:not([hidden])) :is(th,td){padding-block:5px}
+}
+@media(max-width:360px){
+ #cover.series #actions{display:grid;grid-template-columns:1fr 1fr}
+ #cover.series #go{grid-column:1/-1;margin-bottom:4px}
+ #cover.series #actions:has(#reset[hidden]) #go{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ #signal,#signal *,#podium *,body.play.duel article{animation:none!important}
+}

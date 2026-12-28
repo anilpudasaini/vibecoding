@@ -1,0 +1,126 @@
+:root{
+  --top:env(safe-area-inset-top,0px);
+  --bottom:env(safe-area-inset-bottom,0px);
+  --left:env(safe-area-inset-left,0px);
+  --right:env(safe-area-inset-right,0px);
+  --usable:calc(100svh - var(--top) - var(--bottom));
+  color-scheme:dark;
+  -webkit-text-size-adjust:100%;
+}
+html{background:#0a0e24}
+body{overscroll-behavior-y:none}
+body:not(.play) main{
+  padding-top:calc(var(--top) + 10px);
+  padding-bottom:calc(var(--bottom) + 22px);
+  padding-left:max(12px,var(--left));
+  padding-right:max(12px,var(--right))
+}
+body.play main,body.play.touch-input main{
+  padding-top:calc(var(--top) + 7px);
+  padding-bottom:calc(var(--bottom) + 7px);
+  padding-left:max(10px,var(--left));
+  padding-right:max(10px,var(--right))
+}
+#intro{padding:var(--top) var(--right) var(--bottom) var(--left);overflow:auto}
+#intro canvas{width:min(94vw,750px,calc((var(--usable) - 167px)*1.62));max-width:100%}
+#intro small{margin:20px 0 8px;font-weight:bold;letter-spacing:1px}
+#intro #iphoneInstall{
+  min-height:44px;display:flex;align-items:center;gap:8px;
+  color:#eff2ff;background:none;border:1px solid transparent;
+  font:600 15px system-ui;letter-spacing:0;touch-action:manipulation
+}
+#iphoneInstall svg,#installGuide svg{color:#baff64;vertical-align:-.25em}
+#intro #iphoneInstall:hover{background:#241844;border-color:#574375}
+#installGuide{
+  background:linear-gradient(145deg,#1c2147,#111930);border:2px solid #465786;
+  border-top:4px solid #baff64;box-shadow:0 10px #07091e;
+  color:#f6f8ff;width:min(92vw,410px);padding:20px;border-radius:14px;
+  text-align:left;font:16px/1.45 system-ui
+}
+#installGuide::backdrop{background:#05071acc;backdrop-filter:blur(6px)}
+#installGuide header{display:flex;align-items:center;gap:12px}
+#installGuide img{border-radius:13px;height:56px;width:56px}
+#installGuide h2{margin:0;flex:1;font:bold 20px/1.2 'Courier New',monospace}
+#installGuide h2 span{display:block;color:#baff64;font-size:15px;letter-spacing:1px;margin-bottom:4px}
+#installClose{align-self:flex-start;min-width:44px;min-height:44px;font-size:18px}
+#installGuide ol{padding:0;list-style:none;counter-reset:step;margin:20px 0}
+#installGuide li{display:flex;align-items:flex-start;gap:12px;margin:16px 0;counter-increment:step}
+#installGuide li::before{
+  content:counter(step);flex-shrink:0;width:24px;height:24px;display:grid;place-items:center;
+  font:bold 16px monospace;color:#baff64;border-radius:6px;background:#2b4051
+}
+#installGuide p{color:#bbc9e7;font-size:14px}
+#copyGame{width:100%;min-height:46px;background:#baff64;color:#101524;font-size:16px}
+#installGuide #available{margin-bottom:0;text-align:center;color:#baff64}
+#connection{color:#ffdc8f;font-size:14px;line-height:1.4}
+#network button:disabled{opacity:.5}
+:is(#rooms,#cover,#installGuide){
+  max-height:calc(var(--usable) - 22px);overflow-y:auto;
+  margin:auto;top:var(--top);bottom:var(--bottom);overscroll-behavior:contain
+}
+@media(display-mode:standalone){#iphoneInstall{display:none!important}}
+@media(pointer:coarse),(max-width:760px){
+  #panel button,#cover button,#rooms button,#panel select{touch-action:manipulation}
+  #panel #level,#rooms input{font-size:16px}
+  #panel nav button,#panel nav select,#controllerSlot button,#actions button{min-height:40px}
+  #panel #network button,#panel #controls button{min-height:38px}
+  #panel #fight{min-height:46px}
+  #pause{min-height:38px;white-space:nowrap}
+  #stats{gap:4px;font-size:13px}
+  #stats span{white-space:nowrap}
+  #stats time{font-size:15px}
+  #status{font-size:12px;line-height:1.15}
+  #bar,#stats,#names,#field article,footer{touch-action:none}
+  #field details{padding-top:7px}
+  #field summary{padding:5px 0}
+}
+@media(orientation:portrait) and (max-width:760px){
+  body.play.touch-input{--reserve:0px;--stickSize:clamp(112px,calc(var(--usable)*.19),164px)}
+  body.play.touch-input.squads{--reserve:26px}
+  body.play.touch-input.groupGame{--reserve:41px}
+  body.play.touch-input.shared.groupGame{--reserve:61px}
+  body.play.touch-input #field,body.play.touch-input.groupGame #field{
+    width:min(100%,max(226px,calc(var(--usable) - var(--stickSize) - 222px - var(--reserve))))
+  }
+  body.play.touch-input #stick,body.play.touch-input #pad{width:var(--stickSize)}
+  body.play.touch-input #bomb{width:clamp(88px,calc(var(--usable)*.14),122px)}
+  body.play.touch-input footer{justify-content:space-between;padding:0 5%;margin:5px 0 8px}
+  body.play.touch-input #names{margin-bottom:5px}
+  body.play.touch-input #bar{margin-bottom:5px}
+  body.play.touch-input #stats{padding:7px 0 2px}
+  body.play.touch-input #roundLabel{white-space:normal;line-height:1.1;text-align:center}
+}
+@media(orientation:landscape) and (max-height:540px){
+  #intro canvas{width:min(66vw,calc((var(--usable) - 126px)*1.62))}
+  #intro small{margin-top:12px;margin-bottom:0}
+  #intro #enter{padding:10px 14px}
+  body.play.touch-input{--reserve:0px;--wing:clamp(98px,16vw,149px)}
+  body.play.touch-input.groupGame{--reserve:24px}
+  body.play.touch-input.squads{--reserve:20px}
+  body.play.touch-input #field,body.play.touch-input.groupGame #field,body.squads.play.touch-input #field{
+    width:min(calc(100vw - 2*var(--wing) - var(--left) - var(--right) - 42px),max(184px,calc(var(--usable) - 139px - var(--reserve))))
+  }
+  body.play.touch-input #bar{gap:3px;margin-bottom:3px}
+  body.play.touch-input #stage,body.play.touch-input #roundLabel{font-size:11px;letter-spacing:0;white-space:normal;line-height:1.05}
+  body.play.touch-input #roundLabel{padding:3px 4px}
+  body.play.touch-input #pause{min-height:32px;font-size:11px;padding:6px}
+  body.play.touch-input #names{margin-bottom:4px}
+  body.play.touch-input #names .pilot{padding:2px 3px;text-align:center}
+  body.play.touch-input #names .pilot div{display:block;min-width:0}
+  body.play.touch-input #names .pilot span{font-size:10px}
+  body.play.touch-input #names .pilot b{font-size:11px;margin:0}
+  body.play.touch-input #names canvas,body.play.touch-input #stats b{display:none}
+  body.play.touch-input #stats{font-size:11px;padding:4px 0 1px;gap:2px}
+  body.play.touch-input #stats time{font-size:13px}
+  body.play.touch-input section{height:23px}
+  body.play.touch-input #status{font-size:11px}
+  body.play.touch-input footer{
+    position:fixed;left:calc(var(--left) + 9px);right:calc(var(--right) + 9px);
+    bottom:calc(var(--bottom) + 10%);margin:0;justify-content:space-between;pointer-events:none
+  }
+  body.play.touch-input footer>*{pointer-events:auto}
+  body.play.touch-input :is(#stick,#pad){width:var(--wing)}
+  body.play.touch-input #bomb{width:calc(var(--wing)*.78)}
+  body.play.touch-input details:not([open]){position:absolute;left:calc(var(--left) + 10px);top:calc(var(--top) + 5px);width:var(--wing);font-size:11px}
+  body.play.touch-input details[open]{padding-bottom:var(--wing)}
+}

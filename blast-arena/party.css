@@ -1,0 +1,71 @@
+#panel #network{margin:13px 0 10px;gap:3px;border-radius:7px;background:#070e20;border:1px solid #2a3552;padding:4px}
+#panel #network button{font-size:14px;letter-spacing:.4px;padding:8px 0;color:#c0cee7;background:transparent;border-color:transparent}
+#panel #network button.picked{color:#0d1828;background:var(--ink);box-shadow:0 2px #566872}
+#capacity{border:1px solid #364663;border-radius:6px;color:var(--ink);text-align:center;padding:9px 2px;font-size:12px;font-weight:bold}
+#rooms{color:#f4f7ff;width:min(94vw,480px);padding:22px;border:2px solid #41557b;border-top:4px solid var(--ink);border-radius:12px;background:linear-gradient(145deg,#192746,#0d142a 70%);box-shadow:0 8px #06091d,0 20px 90px #0008;text-align:left;max-height:94svh;margin:auto}
+#rooms::backdrop{background:#060a1cd9;backdrop-filter:blur(4px)}
+#rooms h2{margin:4px 0;font-size:clamp(21px,5vw,28px);letter-spacing:-.6px}
+#rooms small,#rooms label,.roomTop>b{font-size:12px;letter-spacing:1.2px;font-weight:bold}
+.roomTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#rooms label{display:block;color:#b5c5e3}
+#rooms input{min-width:0;padding:9px}
+#rooms button{padding:10px;font-size:14px;touch-action:manipulation}
+#rooms button:disabled,#actions button:disabled{opacity:.6;cursor:default}
+#rooms #back{width:36px;height:36px;border:1px solid #465679;padding:0;font-size:19px}
+#configLine{padding:10px;background:#090f22;border-left:3px solid var(--ink);color:#d3ddf8;line-height:1.45;margin:12px 0 16px;font-size:13px}
+#count{flex:0 1 94px}
+#rooms .primary{width:100%;margin-top:5px;background:var(--ink);color:#0b1625;box-shadow:0 4px #7a916e;font-size:16px;letter-spacing:.5px;padding:12px}
+#rooms .explain{color:#b4c4e0;font:13px/1.45 system-ui;margin:12px 0}
+#problem{font-weight:bold;font-size:13px;line-height:1.45;color:#ffb39f;margin:14px 0 0}
+#problem:empty{display:none}
+#entries{display:grid;gap:6px;margin-top:10px}
+.assignment{display:flex;align-items:center;gap:9px;padding:7px;background:#0b142a;border:1px solid #304162;border-radius:6px;min-width:0}
+.assignment canvas{width:33px;flex:none;image-rendering:pixelated}
+.assignment b{color:var(--pilot)}
+#entries input{flex:1;font-size:14px;padding:6px}
+#entries select{flex:1.4;padding:7px 0;font-size:12px}
+#names.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#names.many.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+#names.many .pilot{padding:4px;gap:4px}
+#names.many .pilot canvas{width:24px;height:24px}
+#names.many .pilot b{font-size:13px}
+#names.many .pilot div{min-width:0}
+#names.many .pilot span{font-size:11px}
+body.groupGame.play:not(.touch-input) #field{width:min(100%,740px,max(350px,100svh - 257px))}
+body.groupGame.play.touch-input #field{width:min(100%,660px,max(270px,100svh - 415px))}
+body.shared #stats{gap:6px;flex-wrap:wrap;font-size:12px}
+body.shared #stats span{font-weight:bold}
+#names .pilot.local{border-color:var(--pilot)}
+#cover #keys.bindings{line-height:1.6;white-space:pre-line;font-size:12px}
+#cover #podium.crowded .place{min-width:0}
+#cover #podium.crowded .place span{overflow:hidden;max-width:100%;text-overflow:ellipsis}
+@media(max-width:490px){
+ #rooms{padding:15px 12px}
+ #entries select{font-size:11px;flex:1.6}
+ .assignment{gap:5px;padding:6px 4px}
+ .assignment canvas{width:25px}
+ #names.many .pilot{justify-content:center;text-align:center}
+ #names.many .pilot canvas{display:none}
+ #names.many .pilot span{font-size:10px}
+ #cover #results .who span{max-width:8ch;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body.groupGame.play.touch-input #field{width:min(100vw - 300px,100svh - 170px)}
+ #names.many .pilot div{display:flex;gap:5px}
+}
+#cover.paused #info:not(:empty){display:block;color:#ffda85;margin:6px auto 10px;font-size:13px}
+#rooms #entries input{font-size:16px}
+#rooms #configLine{overflow-wrap:anywhere}
+#rooms form button,#rooms .primary{min-height:44px}
+#rooms .options button{min-height:40px}
+@media(max-width:520px){
+ #panel #network{margin:9px 0 6px}
+ #panel #network button{padding:6px 0}
+ #capacity{margin:7px 0;padding:6px}
+ #rooms #count,#entries select{min-height:36px}
+ #rooms #entries select{min-width:0}
+ #rooms .assignment canvas{width:25px}
+ #cover #actions #go{padding-inline:6px}
+ #cover #actions button{min-height:42px}
+ #rooms #back{height:40px;width:40px}
+}

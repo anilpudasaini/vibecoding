@@ -1,0 +1,77 @@
+#panel #modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#panel #modes button{
+  display:flex;align-items:center;gap:6px;min-width:0;
+  background:#162139;border-color:#38496b;padding:9px 4px 9px 9px;
+  font-size:12px;line-height:1.25;letter-spacing:-.2px
+}
+#modes svg{width:16px;height:16px;flex:none;fill:currentColor;color:#b9c9e7}
+#panel #modes button.picked{
+  background:color-mix(in srgb,var(--ink) 13%,#101d30);border-color:var(--ink);
+  box-shadow:inset 0 -2px color-mix(in srgb,var(--ink) 70%,transparent)
+}
+#panel #modes button:hover,#panel #modes button:focus-visible{border-color:var(--ink)}
+#modes button.picked svg{color:var(--ink)}
+#modeNote{font-size:12px;color:#c4d1ee;line-height:1.35;text-wrap:pretty}
+#seriesLength{margin-top:6px}
+#panel #seriesLength button{font-size:12px;min-height:32px;padding:6px}
+#roundLabel{white-space:nowrap}
+#returning{
+  pointer-events:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  color:white;background:#091228ed;border:1px solid var(--ink);border-radius:7px;
+  padding:10px 18px;letter-spacing:2px;font-weight:bold;font-size:clamp(13px,3vw,18px);
+  display:flex;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 5px #080a1c99
+}
+#returnTime{font-size:1.65em;color:var(--ink)}
+.timed #stats time{background:#202e46;padding:3px 6px;line-height:1;border-radius:4px}
+.timed #stats.urgent time{color:#ffe2d1;background:#83273e}
+.timed #names .pilot.out span{color:var(--pilot);text-decoration:none;opacity:.75}
+.timed #names .pilot.out{border-style:dashed}
+#teams{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center;margin:0 0 4px}
+#teams span{font-weight:bold;font-size:12px;letter-spacing:1px;padding:4px 1px;border-radius:4px}
+#side0{color:#63d6ff;background:#163451}
+#side1{color:#ff8d99;background:#482136}
+body.squads #names .pilot{border-bottom:2px solid var(--side)}
+body.squads.play.duel #names .pilot:not(.out){border-color:var(--side);box-shadow:inset 0 -2px var(--side)}
+body.squads.play:not(.touch-input) #field{width:min(100%,740px,max(370px,100svh - 248px))}
+.squads #results .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:10ch}
+@media(max-width:520px){
+  #teams{gap:3px}
+  #teams span{font-size:11px;letter-spacing:.25px}
+  .squads #results .who span{max-width:7ch}
+  body.play #bar{gap:6px}
+  #roundLabel{font-size:11px;letter-spacing:-.3px}
+  #stage{font-size:12px;letter-spacing:0}
+}
+@media(max-height:910px){
+  #panel{padding-block:12px}
+  #panel label,#panel .sub{margin:8px 0 4px}
+  #panel #skins button{padding:4px 2px}
+  #panel #fight{margin-top:12px;padding:11px 2px}
+  #panel #modes button{min-height:34px;padding-block:7px}
+  #panel #modeNote{margin-top:4px}
+  #panel #arenaLine{margin-top:5px}
+}
+@media(max-height:835px){
+  #panel label,#panel .sub{margin:6px 0 4px}
+  #panel #nick{padding:6px 9px}
+  #panel #skins canvas{max-width:35px}
+  #panel #skins button{padding:3px 1px}
+  #panel .options button{padding-block:6px}
+  #panel #fight{padding-block:10px;margin-top:10px}
+  #panel #arenaLine{margin-top:3px}
+  #panel #modes button{min-height:31px;padding-block:6px}
+  #panel #seriesLength button{min-height:28px;padding-block:4px}
+}
+@media(max-width:365px){
+  #panel #modes button{font-size:11px;padding-inline:6px;gap:5px}
+  #modes svg{width:14px;height:14px}
+  #stage{max-width:14ch;white-space:normal}
+  #roundLabel{font-size:10px;padding-inline:4px}
+  #panel #fight{font-size:15px}
+  .squads #results .who span{max-width:6ch}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:620px){
+  body.squads.play.touch-input #field{width:min(100vw - 315px,100svh - 173px)}
+  .squads #teams span{font-size:10px;padding:2px 0;letter-spacing:0}
+  .squads #teams{margin-bottom:2px}
+}
